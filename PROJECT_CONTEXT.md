@@ -71,8 +71,12 @@ Modeled after the two-layer Base ecosystem of **Club Siren** (`clubsiren.io`, `$
 When designing and building the custom smart contracts on **Base** in the next conversation:
 
 1. **Flagship Token (`$NOCT` — ERC-20 on Base)**:
-   - Tokenomics (total supply, optional tax/burn/LP mechanics, or pure fixed-supply utility) are **open to design** in the smart-contracts conversation.
-   - UI intentionally avoids hardcoding tax/burn percentages or exact token thresholds so contract parameters remain flexible.
+   - **Total Supply**: `1,000,000,000 $NOCT`
+   - **Allocation**:
+     - `Genesis Burn`: `700,000,000` (`70.0%`)
+     - `Uniswap V4 LP`: `150,000,000` (`15.0%`)
+     - `Burn Incentives Vault`: `75,000,000` (`7.5%`)
+     - `Treasury / Admin Vault`: `75,000,000` (`7.5%`)
 2. **Tiered Holder Access & NFTs (Base / EVM)**:
    - **3 Holder Tiers**: `Tier I · Initiate`, `Tier II · Operator`, `Tier III · Inner Circle` (checked via `$NOCT` balance and/or **Nocturne Genesis Sigil** ERC-721).
    - **NFT Vault**: `Nocturne Genesis Sigil (ERC-721)`, `Midnight Terminal Pass`, `Cohort 02 Priority Seat`, and redeemable physical/merch drops.

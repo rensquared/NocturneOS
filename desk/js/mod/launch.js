@@ -6,6 +6,13 @@ const TIERS=[
   {id:"T3",name:"TIER III · INNER CIRCLE",req:"TIER III",color:"#10B981",perk:"Priority Allocations, Hardware Drops & Desk Access"}
 ];
 
+const TOKENOMICS=[
+  {name:"Genesis Burn",amount:"700,000,000",pct:"70.0%",share:0.70,color:"#A855F7"},
+  {name:"Uniswap V4 LP",amount:"150,000,000",pct:"15.0%",share:0.15,color:"#22D3EE"},
+  {name:"Burn Incentives Vault",amount:"75,000,000",pct:"7.5%",share:0.075,color:"#10B981"},
+  {name:"Treasury / Admin Vault",amount:"75,000,000",pct:"7.5%",share:0.075,color:"#F472B6"}
+];
+
 const PREVIEW_PTS=[18,21,19,25,29,27,34,39,36,44,48,53,51,60,68,72,79,86];
 
 export function createLaunch({desk}){
@@ -22,7 +29,7 @@ export function createLaunch({desk}){
       const padX=Math.max(s.fs*.9,s.pad*.75);
       const narrow=!!o.phone||w<s.fs*32;
 
-      const thTabs=K.tabs(p,x,top,[["overview","Overview"],["chart","Chart & Market"]],tab,id=>{if(id!==tab){tab=id;scroll=0}},s.sm,"fl:tab:");
+      const thTabs=K.tabs(p,x,top,[["overview","Overview"],["tokenomics","Tokenomics"],["chart","Chart & Market"]],tab,id=>{if(id!==tab){tab=id;scroll=0}},narrow?s.sm*.9:s.sm,"fl:tab:");
       const bodyTop=top+thTabs+fl(s.fs*.7);
       c.fillStyle="rgba(255,255,255,0.08)";
       c.fillRect(o.x,bodyTop-fl(s.fs*.35),o.w,Math.max(1,fl(s.dpr)));
@@ -33,7 +40,48 @@ export function createLaunch({desk}){
 
       let y=bodyTop-scroll+s.pad*.3;
 
-      if(tab==="chart"){
+      if(tab==="tokenomics"){
+        K.pill(c,x,y,"TOTAL SUPPLY · 1,000,000,000 $NOCT",s.sm,s.fr,"#FFFFFF","#6D28D9");
+        y+=fl(s.sm*2.3);
+        K.txt(c,"$NOCT TOKENOMICS",x,y,narrow?s.lg:s.xl,C.ink,s.fr,{weight:700,family:FONT.serif});
+        y+=fl((narrow?s.lg:s.xl)*1.25);
+
+        // Proportional Distribution Bar
+        const barH=fl(s.fs*1.05),barGap=fl(s.fs*.25);
+        let bx=x;
+        const availW=w-barGap*(TOKENOMICS.length-1);
+        for(const item of TOKENOMICS){
+          const sw=Math.max(fl(s.fs*.6),fl(availW*item.share));
+          G.fillRR(c,bx,y,sw,barH,fl(barH*.45),item.color);
+          bx+=sw+barGap;
+        }
+        y+=barH+s.pad*.85;
+
+        // Allocation Rows
+        for(const item of TOKENOMICS){
+          const rh=narrow?fl(s.fs*4.2):fl(s.fs*3.2);
+          G.fillRR(c,x,y,w,rh,fl(s.fs*.45),C.bgAlt);
+          G.strokeRR(c,x,y,w,rh,fl(s.fs*.45),"rgba(139,92,246,0.28)",Math.max(1,fl(s.dpr)));
+
+          const dotR=fl(s.fs*.36);
+          c.fillStyle=item.color;
+          c.beginPath();
+          c.arc(x+padX+dotR,y+(narrow?fl(s.fs*1.2):rh/2),dotR,0,Math.PI*2);
+          c.fill();
+
+          if(narrow){
+            K.txt(c,item.name,x+padX+dotR*2+fl(s.fs*.6),y+fl(s.fs*1.2),s.fs,C.ink,s.fr,{weight:600,family:FONT.serif,baseline:"middle"});
+            K.txt(c,item.pct,x+w-padX,y+fl(s.fs*1.2),s.sm,item.color,s.fr,{weight:700,family:FONT.plex,align:"right",baseline:"middle"});
+            K.txt(c,`${item.amount} $NOCT`,x+padX+dotR*2+fl(s.fs*.6),y+fl(s.fs*2.95),s.sm,C.inkSoft,s.fr,{family:FONT.plex,baseline:"middle"});
+          }else{
+            K.txt(c,item.name,x+padX+dotR*2+fl(s.fs*.7),y+rh/2,s.fs,C.ink,s.fr,{weight:600,family:FONT.serif,baseline:"middle"});
+            K.txt(c,item.pct,x+w-padX,y+rh/2,s.sm,item.color,s.fr,{weight:700,family:FONT.plex,align:"right",baseline:"middle"});
+            K.txt(c,`${item.amount} $NOCT`,x+w-padX-fl(s.fs*5.5),y+rh/2,s.sm,C.inkSoft,s.fr,{family:FONT.plex,align:"right",baseline:"middle"});
+          }
+          y+=rh+fl(s.fs*.55);
+        }
+        y+=s.pad*.3;
+      }else if(tab==="chart"){
         K.txt(c,"$NOCT / ETH MARKET",x,y,narrow?s.lg:s.xl,C.ink,s.fr,{weight:700,family:FONT.serif});
         y+=fl((narrow?s.lg:s.xl)*1.35);
 
@@ -56,7 +104,6 @@ export function createLaunch({desk}){
         y+=fl((narrow?s.lg:s.xl)*1.25);
         y=K.para(c,"The genesis key to The Clandestine Accelerator. No public launchpad noise: only curated team & partner drops, gated NFTs, and private syndicate access.",x,y,Math.min(w,s.fs*46),s.fs,s.lh,C.inkSoft,s.fr)+s.pad*.7;
 
-        // Responsive Wallet Status Card
         const ws=lb.current();
         const bw=narrow?w-padX*2:fl(s.fs*12.5),bh=fl(s.fs*2.4);
         const msgStr=ws?"Active Tier: TIER I · INITIATE (Syncing on-chain status...)":"Connect your wallet to verify your $NOCT holder tier and unlock gated drops.";
@@ -77,7 +124,6 @@ export function createLaunch({desk}){
         });
         y+=cardH+s.pad*.8;
 
-        // Holder Tiers with dynamic wrapped height
         K.txt(c,"HOLDER TIERS (CATEGORIZED ACCESS)",x,y,s.sm,C.inkMuted,s.fr,{weight:600,family:FONT.plex});
         y+=fl(s.fs*1.6);
         for(const t of TIERS){

@@ -16,6 +16,11 @@
           "text": "$NOCT is the genesis utility key of the Nocturne ecosystem.\n\n- Tiered Holder Access: Initiate, Operator, and Inner Circle tiers unlock deeper syndicate perks.\n- Curated Alpha: Team and partner drops only, no public coin-spam.\n- NFT Vault: Claimable crests, passes, and physical-redeemable artifacts."
         },
         {
+          "id": "tokenomics",
+          "title": "Tokenomics (1,000,000,000 $NOCT)",
+          "text": "Total Supply: 1,000,000,000 $NOCT\n\n- Genesis Burn: 700,000,000 (70.0%)\n- Uniswap V4 LP: 150,000,000 (15.0%)\n- Burn Incentives Vault: 75,000,000 (7.5%)\n- Treasury / Admin Vault: 75,000,000 (7.5%)"
+        },
+        {
           "id": "commands",
           "title": "Terminal Commands",
           "text": "Type these in the Terminal app:\n- manifesto : Read the Nocturne creed\n- cohort    : Open Flagship ($NOCT)\n- apply     : Open Partner Desk\n- ca        : Check $NOCT contract status\n- help      : Full UNIX shell command list"
