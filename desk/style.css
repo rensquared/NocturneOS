@@ -1,16 +1,18 @@
 /* The whole machine is one canvas (#screen) drawn through WebGL (js/gl.js). The few DOM layers
    here are the tube: a dark bezel, corner shading, scanlines, a soft bulge and glass highlights. */
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {
   margin: 0;
-  height: 100%;
+  height: 100dvh; height: 100%;
   background: #000;
   overflow: hidden;
   overscroll-behavior: none;
   font-family: "VT323", Consolas, "Courier New", monospace;
+  -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
   cursor: default;
 }
 
@@ -29,8 +31,8 @@ html, body {
 #screen {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   display: block;
   background: #000;
   outline: none;
