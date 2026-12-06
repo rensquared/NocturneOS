@@ -1,4 +1,4 @@
-let site={ca:"0x0000000000000000000000000000000000000000",x:"Nocturne_OS",tg:"nocturnetoken",dc:""};
+let site={ca:"0x0000000000000000000000000000000000000000",x:"Nocturne_OS",tg:"Nocturne_Token",dc:""};
 let started=false;
 async function read(fetchImpl=globalThis.fetch){
   try{
